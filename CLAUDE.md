@@ -4,7 +4,10 @@
 Läs README.md för datamodellen.
 
 ## Lägga in en låda
-1. Ägaren skickar bilder i chatten eller lägger dem i Drive-mappen `skrotlabbet/inkorg`.
+1. Ägaren skickar bilder i chatten eller lägger dem i Drive-mappen `skrotlabbet` (HEIC går bra).
+   Hämta dem, konvertera till JPEG (max 1200 px) och titta via kontaktark, 6 bilder per ark.
+   En bild på en lapp med lådans etikett (t.ex. E01) gäller bilderna efter den.
+   Ägaren flyttar inlästa bilder till `skrotlabbet/klart` i Drive.
    Titta på varje bild en gång; skriv sedan allt som text så att bilden inte behöver läsas igen.
 2. Identifiera: tillverkare, modell, märkning, och vad det kan användas till. Läs etiketter
    ordagrant. **Gissa aldrig en modell** – skriv "okänd" i namnet och be om en närbild.

@@ -13,6 +13,8 @@ behover:
   - tagg: minne/ddr3-sodimm
     notering: DDR3/DDR3L – DDR4 passar inte
   - tagg: lagring/sata-ssd
+  - tagg: natverk/wifi-minipcie
+    notering: halv mini-PCIe, Lenovo-märkt (BIOS-vitlista)
 ---
 
 Moderkortet saknar bara CPU och minne. Bra som Linux-laptop eller liten server.
