@@ -86,3 +86,12 @@ def test_oanvanda(skapa_repo):
     data = ladda(rot)
     ids = [p.id for p in oanvanda(data, matcha(data))]
     assert ids == ["klar", "rad"]
+
+
+def test_reserverad_i_klart_projekt_ar_inte_oanvand(skapa_repo):
+    rot = skapa_repo(
+        prylar={"uno": pryl_text("uno", reserverad="k")},
+        projekt={"k": projekt_text("k", ["mcu"], status="klar")},
+    )
+    data = ladda(rot)
+    assert oanvanda(data, matcha(data)) == []

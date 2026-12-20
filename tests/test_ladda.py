@@ -75,3 +75,29 @@ def test_tom_repo(skapa_repo):
 def test_alla_fel_samlas(skapa_repo):
     rot = skapa_repo(prylar={"x": "trasig\n", "y": pryl_text("y", beslut="nej")})
     assert len(_fel(rot)) == 2
+
+
+def test_fel_form_pa_delar_och_behover(skapa_repo):
+    rot = skapa_repo(
+        prylar={"a": pryl_text("a", delar="5"),
+                "b": pryl_text("b", delar="{namn: x, ger: [mcu]}")},
+        projekt={"p": "---\nid: p\nnamn: P\nbehover: true\n---\n"},
+    )
+    fel = _fel(rot)
+    assert any("prylar/a.md" in f and "delar" in f and "lista" in f for f in fel)
+    assert any("prylar/b.md" in f and "delar" in f and "lista" in f for f in fel)
+    assert any("projekt/p.md" in f and "behover" in f and "lista" in f for f in fel)
+
+
+def test_trasig_taggar_yaml_lista(skapa_repo):
+    assert any("taggar.yaml" in f for f in _fel(skapa_repo(taggar="- strom\n- mcu\n")))
+
+
+def test_trasig_taggar_yaml_strang(skapa_repo):
+    fel = _fel(skapa_repo(taggar="strom: 12v\n"))
+    assert any("taggar.yaml" in f and "strom" in f for f in fel)
+
+
+def test_trasig_taggar_yaml_format(skapa_repo):
+    fel = _fel(skapa_repo(taggar="kontakt: [SMA]\n"))
+    assert any("taggar.yaml" in f and "SMA" in f for f in fel)

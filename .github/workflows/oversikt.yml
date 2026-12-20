@@ -23,18 +23,21 @@ jobs:
       - run: pip install -r requirements.txt
       - run: python3 -m pytest -q
 
-      - name: Kontrollera att OVERSIKT.md är aktuell (PR)
+      # PR:er kontrollerar bara data och tester; OVERSIKT.md genereras på main,
+      # så ändringar gjorda från GitHub i mobilen behöver inte köra scriptet.
+      - name: Validera data (PR)
         if: github.event_name == 'pull_request'
-        run: python3 verktyg/oversikt.py --kontroll
+        run: python3 verktyg/oversikt.py --rot . > /dev/null
 
       - name: Generera och committa OVERSIKT.md (main)
         if: github.event_name == 'push'
         run: |
           python3 verktyg/oversikt.py
-          if ! git diff --quiet -- OVERSIKT.md; then
+          git add OVERSIKT.md
+          if ! git diff --cached --quiet -- OVERSIKT.md; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add OVERSIKT.md
             git commit -m "Uppdatera OVERSIKT.md [skip ci]"
+            git pull --rebase origin main
             git push
           fi

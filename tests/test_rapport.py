@@ -89,3 +89,9 @@ def test_cli_kontroll(skapa_repo):
     assert _kor("--rot", str(rot)).returncode == 0
     assert (rot / "OVERSIKT.md").read_text(encoding="utf-8").startswith(GENERERAD)
     assert _kor("--rot", str(rot), "--kontroll").returncode == 0
+
+
+def test_cli_fel_form_ger_ingen_traceback(skapa_repo):
+    rot = skapa_repo(prylar={"x": pryl_text("x", delar="5")})
+    r = _kor("--rot", str(rot))
+    assert r.returncode == 2 and "Traceback" not in r.stderr and "prylar/x.md" in r.stderr

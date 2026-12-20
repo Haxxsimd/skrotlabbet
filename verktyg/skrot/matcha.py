@@ -74,7 +74,7 @@ def matcha(data: Data) -> list[ProjektStatus]:
 
 
 def oanvanda(data: Data, statusar: list[ProjektStatus]) -> list[Pryl]:
-    """Sparade prylar som inget aktivt (ej klart) projekt har nytta av."""
+    """Sparade, ej reserverade prylar som inget aktivt (ej klart) projekt har nytta av."""
     anvanda = {
         k.pryl.id
         for s in statusar
@@ -83,6 +83,7 @@ def oanvanda(data: Data, statusar: list[ProjektStatus]) -> list[Pryl]:
         for k in bs.kallor
     }
     return sorted(
-        (p for p in data.prylar if p.beslut in SPARAS and p.id not in anvanda),
+        (p for p in data.prylar
+         if p.beslut in SPARAS and p.id not in anvanda and not p.reserverad),
         key=lambda p: p.namn.lower(),
     )

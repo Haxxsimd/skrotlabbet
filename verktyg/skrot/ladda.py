@@ -92,11 +92,22 @@ def _las_taggar(rot: Path) -> set[str]:
         innehall = yaml.safe_load(fil.read_text(encoding="utf-8")) or {}
     except yaml.YAMLError as e:
         raise Valideringsfel([f"taggar.yaml: trasig YAML: {e}"]) from None
+    if not isinstance(innehall, dict):
+        raise Valideringsfel(["taggar.yaml: ska vara en mappning 'kategori: [namn, ...]'"])
     taggar: set[str] = set()
+    fel: list[str] = []
     for kategori, namn in innehall.items():
-        taggar.add(str(kategori))
-        for n in namn or []:
-            taggar.add(f"{kategori}/{n}")
+        if namn is None:
+            namn = []
+        if not isinstance(namn, list):
+            fel.append(f"taggar.yaml: '{kategori}' ska ha en lista, t.ex. {kategori}: [{namn}]")
+            continue
+        for t in [str(kategori)] + [f"{kategori}/{n}" for n in namn]:
+            if not TAGG_RE.match(t):
+                fel.append(f"taggar.yaml: taggen '{t}' har fel format (a-z, 0-9, -)")
+            taggar.add(t)
+    if fel:
+        raise Valideringsfel(fel)
     return taggar
 
 
@@ -122,6 +133,15 @@ class _Granskare:
         v = self.text(falt, standard)
         if v and v not in tillatna:
             self.logga(f"'{falt}: {v}' är inte giltigt (tillåtna: {', '.join(sorted(tillatna))})")
+        return v
+
+    def lista(self, falt: str) -> list:
+        v = self.d.get(falt)
+        if v is None:
+            return []
+        if not isinstance(v, list):
+            self.logga(f"'{falt}' ska vara en lista (rader som börjar med -), fick {v!r}")
+            return []
         return v
 
     def heltal(self, falt: str, standard: int) -> int:
@@ -161,7 +181,7 @@ def _las_pryl(fil: Path, rel: str, d: dict, taggar: set[str], fel: list[str]) ->
     g = _Granskare(rel, d, fel)
     id_ = _kolla_id(g, fil)
     delar = []
-    for i, dl in enumerate(d.get("delar") or []):
+    for i, dl in enumerate(g.lista("delar")):
         if not isinstance(dl, dict) or "namn" not in dl:
             g.logga(f"delar[{i}] ska ha 'namn' och 'ger'")
             continue
@@ -186,7 +206,7 @@ def _las_projekt(fil: Path, rel: str, d: dict, taggar: set[str], fel: list[str])
     g = _Granskare(rel, d, fel)
     id_ = _kolla_id(g, fil)
     behover = []
-    for i, b in enumerate(d.get("behover") or []):
+    for i, b in enumerate(g.lista("behover")):
         if not isinstance(b, dict) or "tagg" not in b:
             g.logga(f"behover[{i}] ska ha 'tagg'")
             continue
