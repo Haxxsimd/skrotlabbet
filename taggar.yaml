@@ -1,0 +1,26 @@
+# Ordlista över förmågor. En pryl "ger" taggar, ett projekt "behöver" taggar.
+# Behovet "strom" uppfylls av alla taggar under strom/ (t.ex. strom/12v).
+# Lägg till nya taggar här innan du använder dem. Bara a-z, 0-9 och - (inga å/ä/ö).
+
+strom: [12v, 5v-usb, laptopladdare-lenovo-20v, atx-nataggregat]
+batteri: [li-ion-1s, 12v]
+sol: [panel, laddregulator]
+mcu: [arduino-uno, esp32, pro-mini]
+radio: [cb-27mhz]
+antenn: [27mhz]
+kontakt: [so239, pl259, usb-a, usb-header-9pin, ljud-35mm, esata, sim]
+el: [sakring, kabel-12v]
+komponent: [kopplingsdack, motstand, potentiometer, lysdiod, knapp, kopplingskablar, kopplingsdack-natdel]
+aktuator: [vibration]
+ljud: [hogtalare-liten]
+skarm: [lcd-liten]
+telefon: [android, enkel]
+dator: [laptop-hp-trasig, laptop-flaktlos]
+laptopdel: [e330-moderkort, e330-skarm, e330-tangentbord, e330-chassi]
+cpu: [rpga988b]
+minne: [ddr3-sodimm, ddr4-sodimm]
+lagring: [sata-ssd]
+kylning: [laptopflakt]
+pc: [frontpanel-usb, frontpanel-ljud, frontpanel-esata]
+mek: [hallare, skruvar]
+verktyg: [multimeter, swr-meter, lodstation]
