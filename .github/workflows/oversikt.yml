@@ -1,0 +1,40 @@
+name: Översikt
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: oversikt-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  oversikt:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: python3 -m pytest -q
+
+      - name: Kontrollera att OVERSIKT.md är aktuell (PR)
+        if: github.event_name == 'pull_request'
+        run: python3 verktyg/oversikt.py --kontroll
+
+      - name: Generera och committa OVERSIKT.md (main)
+        if: github.event_name == 'push'
+        run: |
+          python3 verktyg/oversikt.py
+          if ! git diff --quiet -- OVERSIKT.md; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add OVERSIKT.md
+            git commit -m "Uppdatera OVERSIKT.md [skip ci]"
+            git push
+          fi
