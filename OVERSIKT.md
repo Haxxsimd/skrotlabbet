@@ -2,7 +2,7 @@
 
 # Översikt
 
-41 prylar · 8 projekt
+41 prylar · 9 projekt
 
 ## Projekt
 
@@ -40,6 +40,13 @@
 - ✅ `lagring/hdd-35` ← [WD Green 1 TB (3,5" SATA, WD10EZRX)](prylar/wd-green-1tb.md) (E01) – backupdisk
 - ❌ `strom/atx-nataggregat` → köp
 - ❌ `pc/chassi` → köp – eller bygg en öppen bänk/hylla
+
+### Bärbar lödstation av skrot – 2/3
+*idé* · [öppna](projekt/lodstation.md)
+
+- ✅ `kylning/flakt-120` ← [Corsair 120 mm-fläktar ×3 (gula fästen)](prylar/corsair-flaktar-120.md) ×3 (E01) – lödröksutsug – mät 12 V-drift innan montering
+- ❌ `strom/12v` → köp – 12 V DC-adapter till fläkten, kolla lådorna först – läs strömmen på fläktens etikett
+- ✅ `pc/flaktstyrning` ← [Fläktkontroller för frontpanel (SAN SHING)](prylar/flaktkontroller-san-shing.md) (E01) – valfritt, för tyst läge – ta reda på vilken kontakt som är ingång först
 
 ### Hållare för frontpanelerna i huvuddatorn – 2/4
 *idé* · [öppna](projekt/frontpanel-hallare.md)
@@ -95,6 +102,7 @@
 - `minne/ddr3-sodimm` → köp – Bygg ihop ThinkPad E330
 - `natverk/data-sim` → köp – LTE-reservlina för homelabbet
 - `pc/chassi` → köp – Hemmaserver av delarna i låda E01
+- `strom/12v` → köp – Bärbar lödstation av skrot
 - `strom/atx-nataggregat` → köp – Hemmaserver av delarna i låda E01
 - `verktyg/lodstation` → köp – Felsök HP-laptopen med bränd krets
 - `verktyg/multimeter` → köp – Felsök HP-laptopen med bränd krets
@@ -152,9 +160,7 @@ Sparade prylar som inget aktivt projekt har nytta av – kandidater att sälja, 
 
 - [ASUS laptopladdare](prylar/asus-laptopladdare.md) (E01) – behåll
 - [Blandat i låda E01](prylar/e01-blandat.md) (E01) – behåll
-- [Corsair 120 mm-fläktar ×3 (gula fästen)](prylar/corsair-flaktar-120.md) (E01) – behåll
 - [DDR4 SO-DIMM, 32 GB totalt](prylar/ddr4-sodimm-32gb.md) (okand) – behåll
-- [Fläktkontroller för frontpanel (SAN SHING)](prylar/flaktkontroller-san-shing.md) (E01) – behåll
 - [GP Supercell 9 V-batteri + 9 V-klips med DC-plugg](prylar/9v-batteri-dc-klips.md) (E01) – behåll
 - [Huawei mobil Wi-Fi-router (E5-serien), isärplockad](prylar/huawei-mifi-demonterad.md) (E01) – behåll
 - [Molex-förgrening](prylar/molex-splitter.md) (E01) – behåll
