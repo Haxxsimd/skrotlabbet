@@ -65,8 +65,8 @@
 *idé* · [öppna](projekt/hp-felsokning.md)
 
 - ✅ `dator/laptop-hp-trasig` ← [HP-laptop med bränd krets (modell okänd)](prylar/hp-laptop-trasig.md) (okand)
-- ✅ `verktyg/lödkolv` → liten 80W display till 450c. större 20W. större jula 60W.
-- ✅ `verktyg/multimeter` → biltema billig
+- ❌ `verktyg/multimeter` → köp
+- ❌ `verktyg/lodstation` → köp
 
 ### Solcellsdriven CB-station – 3/9
 *idé* · [öppna](projekt/cb-station.md)
@@ -96,6 +96,8 @@
 - `natverk/data-sim` → köp – LTE-reservlina för homelabbet
 - `pc/chassi` → köp – Hemmaserver av delarna i låda E01
 - `strom/atx-nataggregat` → köp – Hemmaserver av delarna i låda E01
+- `verktyg/lodstation` → köp – Felsök HP-laptopen med bränd krets
+- `verktyg/multimeter` → köp – Felsök HP-laptopen med bränd krets
 - `verktyg/swr-meter` → köp – Solcellsdriven CB-station
 
 ## Prylar per låda
